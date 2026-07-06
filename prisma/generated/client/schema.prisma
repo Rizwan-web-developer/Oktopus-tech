@@ -1,0 +1,61 @@
+datasource db {
+  provider = "mysql" // Aapki agency SQL use karti hai, isliye mysql set hai
+}
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated/client"
+}
+
+// 1. Contact Form Leads Table
+model Lead {
+  id        Int      @id @default(autoincrement())
+  name      String
+  company   String?
+  phone     String
+  email     String
+  service   String
+  timeline  String
+  budget    String
+  details   String?  @db.Text
+  createdAt DateTime @default(now())
+}
+
+// 2. Project Submissions Table
+model Project {
+  id          Int      @id @default(autoincrement())
+  firstName   String
+  lastName    String
+  email       String
+  phone       String
+  countryName String
+  countryCode String
+  mainService String
+  subService  String
+  createdAt   DateTime @default(now())
+}
+
+// 3. Call Bookings Table
+model CallBooking {
+  id          Int      @id @default(autoincrement())
+  firstName   String
+  lastName    String
+  email       String
+  phone       String
+  countryName String
+  countryCode String
+  meetingDate String
+  meetingTime String
+  createdAt   DateTime @default(now())
+}
+
+// 4. Blogs Table
+model Blog {
+  id        Int      @id @default(autoincrement())
+  title     String
+  slug      String   @unique
+  content   String   @db.Text
+  image     String?
+  author    String?  @default("Admin")
+  createdAt DateTime @default(now())
+}
