@@ -83,8 +83,7 @@ export default function ContactHeroSection() {
       {/* 🖼️ Background Image */}
       <div className="absolute inset-0 z-0">
         <img
-          src="/astronaut.jpeg"
-          alt="Astronaut Background"
+          src="/contacthero.jpg"
           className="w-full h-full object-cover object-bottom-right md:object-center pointer-events-none select-none"
         />
       </div>

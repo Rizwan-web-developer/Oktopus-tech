@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import PhoneInput from "react-phone-input-2";
+import Image from 'next/image'
 import "react-phone-input-2/lib/style.css"; 
 
 export default function TechNerdsHeroSection() {
@@ -76,12 +77,21 @@ export default function TechNerdsHeroSection() {
   return (
     <section className="relative z-10 w-full h-[90vh] md:h-screen flex items-start bg-[#06020a] text-white overflow-hidden border-t border-white/5 font-poppins sans-serif">
       
-      <video autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover pointer-events-none z-0 opacity-100">
+
+      <img 
+      src="/octopus.png" 
+      alt="Pexels Description"
+      width={600} 
+      height={400} 
+      className="absolute inset-0  -top-25 left-105  object-center pointer-events-none z-0 opacity-100 "
+    />
+
+      {/* <video autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover pointer-events-none z-0 opacity-100">
         <source src="/homeSuccess.mp4" type="video/mp4" />
-      </video>
+      </video> */}
 
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none z-1" 
-           style={{ backgroundImage: 'linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
+            />
 
       <div className="absolute inset-0 z-10 w-full h-full px-6 md:px-12 pt-24 sm:pt-32 flex flex-col justify-center">
         <div className="flex flex-col lg:flex-row items-start justify-between w-full gap-8">
