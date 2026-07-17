@@ -1,5 +1,5 @@
 datasource db {
-  provider = "mysql" // Aapki agency SQL use karti hai, isliye mysql set hai
+  provider = "mysql"
 }
 
 generator client {

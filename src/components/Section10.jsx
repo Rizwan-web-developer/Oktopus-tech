@@ -81,7 +81,7 @@ export default function BlogLoopSection() {
             Latest Network Broadcasts
           </h2>
           <p className="text-gray-500 text-xs mt-2 font-medium">
-            ← Drag left or right to explore database entries →
+            &larr; Drag left or right to explore database entries &rarr;
           </p>
         </div>
 
@@ -90,7 +90,7 @@ export default function BlogLoopSection() {
           ref={sliderRef}
           className="w-full overflow-hidden px-6 md:px-12 cursor-grab active:cursor-grabbing select-none"
         >
-          {/* Inner Motion Track (Sarf 5 real blogs, no copy multiplication) */}
+          {/* Inner Motion Track */}
           <motion.div
             ref={innerSliderRef}
             drag="x"
@@ -98,10 +98,10 @@ export default function BlogLoopSection() {
             dragElastic={0.1}
             className="flex gap-8 w-max ml-25"
           >
-            {blogs.map((blog) => (
+            {blogs.map((blog, index) => (
               <div
-                key={blog._id}
-                className="w-[340px] sm:w-[380px] flex-shrink-0  flex flex-col bg-[#0d071a]/40 backdrop-blur-md border border-white/10 rounded-2xl overflow-hidden group hover:border-purple-500/40 hover:shadow-[0_15px_40px_rgba(168,85,247,0.08)] transition-all duration-300"
+                key={blog._id || blog.slug || index}
+                className="w-[340px] sm:w-[380px] flex-shrink-0 flex flex-col bg-[#0d071a]/40 backdrop-blur-md border border-white/10 rounded-2xl overflow-hidden group hover:border-purple-500/40 hover:shadow-[0_15px_40px_rgba(168,85,247,0.08)] transition-all duration-300"
               >
                 {/* Image Frame Container */}
                 <div className="relative w-full aspect-[16/10] overflow-hidden bg-purple-950/20">
@@ -128,14 +128,13 @@ export default function BlogLoopSection() {
 
                   {/* Dynamic CTA Button & Layout Footer */}
                   <div className="space-y-4 pt-2">
-                    {/* Minimalist CTA Link (No Button Background, Underline on Hover) */}
                     <Link
                       href={`/blogs/${blog.slug}`}
                       className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-purple-400 hover:text-white transition-colors duration-300 group/btn w-fit relative after:absolute after:bottom-[-2px] after:left-0 after:w-0 after:h-[1px] after:bg-white hover:after:w-full after:transition-all after:duration-300"
                     >
                       Read Full Article
                       <span className="inline-block transform group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform duration-300">
-                        ↗
+                        &nearr;
                       </span>
                     </Link>
 
@@ -149,7 +148,7 @@ export default function BlogLoopSection() {
                                 month: "short",
                                 day: "numeric",
                                 year: "numeric",
-                              },
+                              }
                             )
                           : "Active log"}
                       </span>

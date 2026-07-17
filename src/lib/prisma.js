@@ -1,8 +1,10 @@
-import { PrismaClient } from '../../prisma/generated/client';
+import { PrismaClient } from "@prisma/client";
 
-const globalForPrisma = global;
+const globalForPrisma = globalThis;
 
-// Prisma 7 standard: Jab real URL lagana ho toh constructor ko bilkul khali chhod dete hain
-export const prisma = globalForPrisma.prisma || new PrismaClient();
+export const prisma =
+  globalForPrisma.prisma || new PrismaClient();
 
-if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = prisma;
+if (process.env.NODE_ENV !== "production") {
+  globalForPrisma.prisma = prisma;
+}

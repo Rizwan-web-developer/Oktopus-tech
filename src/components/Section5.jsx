@@ -30,7 +30,7 @@ export default function WorksSection() {
       { id: 3, title: "Logo Design", img: "/illustartive-logo.png",  services: "Designing", industries: "Brand Identity / Branding" },
       { id: 4, title: "Product Design", img: "/product-packaging.png",  services: "Designing", industries: "Package & Label Design." },
       { id: 5, title: "App Design", img: "/app-design.png",  services: "UI-UX Designing", industries: "Tech & Software Development" },
-      { id: 6, title: "", img: "",  services: "Designing", industries: "E-Commerce" },
+      { id: 6, title: "", img: "/animated-logo.gif",  services: "Animated Logo", industries: "local Buisness" },
     ],
     SEO: [
       { id: 1, title: "AsiaClick", img: "/AsiaClick.png",  services: "Development , Marketing", industries: "E-Commerce" },
