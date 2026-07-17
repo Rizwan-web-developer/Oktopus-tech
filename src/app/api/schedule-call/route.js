@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { sendEmail } from "@/utils/email";
+import { transporter } from "@/utils/nodemailer";
 import { prisma } from "@/lib/prisma";
 
 export async function POST(req) {
@@ -29,7 +29,8 @@ export async function POST(req) {
       },
     });
 
-    await sendEmail({
+    await transporter.sendMail({
+      from: `"Oktopus Tech Bookings" <info@oktopus-tech.com>`,
       to: "info@oktopus-tech.com,techoktopus@gmail.com",
       subject: `New Call Booked: ${firstName} ${lastName}`,
       html: `<h3>New Discovery Call Booked</h3>
@@ -41,7 +42,8 @@ export async function POST(req) {
     });
 
     if (email) {
-      await sendEmail({
+      await transporter.sendMail({
+        from: `"Oktopus Tech" <info@oktopus-tech.com>`,
         to: email,
         subject: "Your Discovery Call is Confirmed!",
         html: `<h2>Hi ${firstName}, Your Call is Booked!</h2>

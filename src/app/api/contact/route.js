@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { sendEmail } from "@/utils/email";
+import { transporter } from "@/utils/nodemailer";
 import { prisma } from "@/lib/prisma";
 
 export async function POST(request) {
@@ -11,7 +11,8 @@ export async function POST(request) {
       data: { name, company, phone, email, service, timeline, budget, details },
     });
 
-    await sendEmail({
+    await transporter.sendMail({
+      from: `"Oktopus Tech Leads" <info@oktopus-tech.com>`,
       to: "info@oktopus-tech.com,techoktopus@gmail.com",
       subject: `New Lead: ${name} from ${company}`,
       html: `<h3>New Lead Received</h3>
@@ -26,7 +27,8 @@ export async function POST(request) {
     });
 
     if (email) {
-      await sendEmail({
+      await transporter.sendMail({
+        from: `"Oktopus Tech" <info@oktopus-tech.com>`,
         to: email,
         subject: "Form Submitted Successfully!",
         html: `<h2>Hello ${name}, Thank you!</h2>
